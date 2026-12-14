@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutscript · Sign in</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body class="page">
+<main class="login">
+  <img src="icon.svg" width="64" height="64" alt="">
+
+  <section id="stepCode">
+    <h1>Private Cutscript</h1>
+    <p>This Cutscript runs on someone's own computer. Open the invite link they sent you, or paste the access code.</p>
+    <form action="/" method="get">
+      <input name="token" placeholder="Access code" autocomplete="off" spellcheck="false" required>
+      <button class="btn primary" type="submit">Continue</button>
+    </form>
+  </section>
+
+  <section id="step2fa" hidden>
+    <h1>Two-factor check</h1>
+    <p>Open Google Authenticator (or any authenticator app) and enter the 6-digit code for <b>Cutscript</b>.</p>
+    <form id="otpForm">
+      <div class="otp" id="otp">
+        <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <span></span>
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+      </div>
+      <button class="btn primary" type="submit" id="otpGo">Verify</button>
+    </form>
+  </section>
+
+  <p class="login-err" id="err" hidden></p>
+  <p class="login-foot">Your videos never leave the owner's computer.</p>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

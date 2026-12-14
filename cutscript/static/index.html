@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cutscript</title>
+<meta name="description" content="Edit video by editing text. 100% local, free and open source.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 4l8.5 6.5V19a1.5 1.5 0 01-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 013.5 19z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M8 11H6a2 2 0 00-2 2v6a2 2 0 002 2h12a2 2 0 002-2v-6a2 2 0 00-2-2h-2"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></symbol>
+  <symbol id="i-pause2" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.2A6.5 6.5 0 0121.5 20"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 013 0v1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 15.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 100 3.6M17 10.2a2.2 2.2 0 100 3.6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></symbol>
+  <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ======================= SIDEBAR ======================= -->
+  <nav class="sidebar" aria-label="Main">
+    <div class="brand"><img src="icon.svg" alt=""><span>Cutscript</span></div>
+    <button class="new-btn" id="newBtn"><svg class="ic"><use href="#i-plus"/></svg><span>New project</span></button>
+    <div class="nav">
+      <button class="nav-item on" data-nav="home"><svg class="ic"><use href="#i-home"/></svg><span>Projects</span><em id="navCount"></em></button>
+      <button class="nav-item" id="navCurrent" hidden data-nav="editor"><svg class="ic"><use href="#i-text"/></svg><span id="navCurrentName"></span></button>
+      <h6>Help</h6>
+      <button class="nav-item" data-settings="shortcuts"><svg class="ic"><use href="#i-keys"/></svg><span>Shortcuts</span></button>
+      <button class="nav-item" data-settings="privacy"><svg class="ic"><use href="#i-hand"/></svg><span>Privacy</span></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="local-badge" title="Nothing you do here leaves this computer">
+      <i></i><span>Offline · on this computer</span>
+    </div>
+    <button class="profile" data-settings="profile" title="Profile &amp; settings">
+      <span class="avatar" id="sideAvatar"></span>
+      <span class="who"><b id="sideName">Owner</b><small id="sideRole">Superadmin</small></span>
+      <svg class="ic gear"><use href="#i-gear"/></svg>
+    </button>
+  </nav>
+
+  <!-- ======================= HOME ======================= -->
+  <main id="home" class="view">
+    <header class="home-head">
+      <div>
+        <h1 id="greet">Good evening</h1>
+        <p class="sub" id="homeStats">Edit video by editing text — privately, on this computer.</p>
+      </div>
+      <div class="spacer"></div>
+      <button id="installBtn" class="btn ghost" hidden><svg class="ic"><use href="#i-download"/></svg>Install app</button>
+    </header>
+
+    <section class="new-card">
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept="video/*,audio/*" hidden>
+        <div class="drop-art" aria-hidden="true">
+          <span class="drop-icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+        </div>
+        <strong>Drop a video or audio file</strong>
+        <span class="muted">or <u>choose a file</u> · MP4, MOV, MKV, WebM, MP3, WAV, M4A</span>
+      </label>
+      <div class="new-opts">
+        <h5>Transcription</h5>
+        <label class="field"><span>Language</span>
+          <select id="lang">
+            <option value="">Detect automatically</option>
+            <option value="en">English</option><option value="uz">Uzbek</option><option value="ru">Russian</option>
+            <option value="tr">Turkish</option><option value="es">Spanish</option><option value="de">German</option>
+            <option value="fr">French</option><option value="pt">Portuguese</option><option value="it">Italian</option>
+            <option value="ar">Arabic</option><option value="hi">Hindi</option><option value="id">Indonesian</option>
+            <option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option>
+            <option value="kk">Kazakh</option><option value="uk">Ukrainian</option><option value="pl">Polish</option>
+          </select>
+        </label>
+        <label class="field"><span>Accuracy</span>
+          <select id="model">
+            <option value="base">Fast</option>
+            <option value="small" selected>Balanced</option>
+            <option value="medium">Accurate</option>
+            <option value="large-v3">Best (slow on CPU)</option>
+          </select>
+        </label>
+        <ul class="assure">
+          <li><img class="art mini" src="icons/privacy.png" srcset="icons/privacy@3x.png 3x" alt="">Never uploaded anywhere</li>
+          <li><img class="art mini" src="icons/gpu.png" srcset="icons/gpu@3x.png 3x" alt="">Runs on your CPU or GPU</li>
+          <li><img class="art mini" src="icons/languages.png" srcset="icons/languages@3x.png 3x" alt="">Word-level timing in 90+ languages</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="recentWrap">
+      <div class="section-head">
+        <h2>Projects</h2><span class="muted" id="recentCount"></span>
+        <div class="spacer"></div>
+        <label class="search small"><svg class="ic"><use href="#i-search"/></svg><input id="projSearch" placeholder="Search projects" autocomplete="off"></label>
+      </div>
+      <div id="recent" class="cards"></div>
+      <div id="emptyProjects" class="empty-state" hidden>
+        <svg class="ic"><use href="#i-film"/></svg>
+        <b>No projects yet</b>
+        <span>Drop a recording above — your first edit is a minute away.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= EDITOR ======================= -->
+  <main id="editor" class="view" hidden>
+    <header class="etop">
+      <button id="backBtn" class="icon-btn" title="All projects"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="title"><span id="projName"></span><small id="saveState">Saved</small></div>
+      <div class="spacer"></div>
+      <div class="tb-group">
+        <button id="undoBtn" class="icon-btn" title="Undo (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+        <button id="redoBtn" class="icon-btn" title="Redo (Ctrl+Shift+Z)"><svg class="ic"><use href="#i-redo"/></svg></button>
+        <button id="findBtn" class="icon-btn" title="Find (Ctrl+F)"><svg class="ic"><use href="#i-search"/></svg></button>
+      </div>
+      <div class="stat" id="stat"></div>
+      <button id="exportBtn" class="btn primary"><svg class="ic"><use href="#i-share"/></svg>Export</button>
+    </header>
+
+    <div class="ebody">
+      <section class="doc-wrap" id="docWrap">
+        <div class="findbar" id="findbar" hidden>
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="search" placeholder="Find words or phrases" autocomplete="off" spellcheck="false">
+          <span id="searchCount" class="muted"></span>
+          <button id="findPrev" class="icon-btn sm" title="Previous"><svg class="ic"><use href="#i-up"/></svg></button>
+          <button id="findNext" class="icon-btn sm" title="Next (Enter)"><svg class="ic"><use href="#i-down"/></svg></button>
+          <button id="cutAll" class="mini-btn danger" hidden>Cut all</button>
+          <button id="findClose" class="icon-btn sm" title="Close (Esc)"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="progress" class="progress" hidden>
+          <div class="spinner"></div>
+          <div><b id="progTitle">Transcribing…</b><small id="progSub">Runs on this computer. The first time, the speech model is downloaded once.</small></div>
+          <div class="bar"><span id="progBar"></span></div>
+        </div>
+        <article id="doc" class="doc" spellcheck="false"></article>
+        <div id="selbar" class="selbar" hidden>
+          <button data-act="cut"><svg class="ic"><use href="#i-scissors"/></svg><span>Cut</span></button>
+          <button data-act="play"><svg class="ic fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play</span></button>
+          <button data-act="copy"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg><span>Copy</span></button>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="player">
+          <video id="video" playsinline preload="metadata"></video>
+          <div id="audioOnly" class="audio-only" hidden><svg class="ic"><use href="#i-music"/></svg></div>
+          <button class="player-play" id="bigPlay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+
+        <div class="summary" id="summary">
+          <div><small>Original</small><b id="sumOrig">0:00</b></div>
+          <div><small>Final</small><b id="sumFinal">0:00</b></div>
+          <div class="good"><small>Saved</small><b id="sumSaved">0:00</b></div>
+          <div class="meter"><span id="sumBar"></span></div>
+        </div>
+
+        <h5>Clean up</h5>
+        <div class="tool">
+          <img class="art tool-art" src="icons/fillers.png" srcset="icons/fillers@3x.png 3x" alt="">
+          <div class="tool-body"><b>Filler sounds</b><small id="fillerInfo">um, uh, ee, mm…</small></div>
+          <button id="fillerBtn" class="mini-btn tint">Remove</button>
+        </div>
+        <div class="tool">
+          <img class="art tool-art" src="icons/pauses.png" srcset="icons/pauses@3x.png 3x" alt="">
+          <div class="tool-body"><b>Long pauses</b><small id="pauseInfo">Shorten silences</small></div>
+          <label class="switch"><input id="silenceOn" type="checkbox"><span></span></label>
+          <div class="tool-extra" id="silenceRow" hidden>
+            <input id="silence" type="range" min="0.3" max="2.5" step="0.1" value="0.8">
+            <span class="muted" id="silenceVal">0.8s</span>
+          </div>
+        </div>
+        <div class="tool">
+          <img class="art tool-art" src="icons/edits.png" srcset="icons/edits@3x.png 3x" alt="">
+          <div class="tool-body"><b>Your edits</b><small id="editInfo">Nothing cut yet</small></div>
+          <button id="restoreBtn" class="mini-btn">Restore all</button>
+        </div>
+        <h5>Sound</h5>
+        <div class="tool" id="studioTool">
+          <img class="art tool-art" src="icons/studio.png" srcset="icons/studio@3x.png 3x" alt="">
+          <div class="tool-body"><b>Studio sound</b><small id="studioInfo">Remove background noise, clearer voice</small></div>
+          <label class="switch"><input id="studioOn" type="checkbox"><span></span></label>
+          <div class="tool-extra col" id="studioRow" hidden>
+            <div class="seg2 grow" id="studioSeg"><button data-s="light">Light</button><button data-s="medium" class="on">Medium</button><button data-s="strong">Strong</button></div>
+            <div class="seg2 grow" id="studioAB" title="Compare while playing"><button data-ab="0">Original</button><button data-ab="1" class="on">Enhanced</button></div>
+            <div class="progress-line" id="studioProg" hidden><span></span></div>
+          </div>
+        </div>
+        <audio id="studioAudio" preload="auto" hidden></audio>
+        <p class="hint">Select words, press <kbd>Delete</kbd>. Double-click a word to fix it. <kbd>?</kbd> for all shortcuts.</p>
+      </aside>
+    </div>
+
+    <footer class="dock">
+      <button id="playBtn" class="play-btn" title="Play / pause (Space)">
+        <svg id="icPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="icPause" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <div class="time"><b id="tCur">0:00</b><span>/</span><span id="tDur">0:00</span></div>
+      <div id="timeline" class="timeline">
+        <canvas id="tl"></canvas>
+        <div id="playhead" class="playhead"></div>
+        <div id="tlTip" class="tl-tip" hidden></div>
+      </div>
+      <div class="seg" id="speed" title="Playback speed">
+        <button data-v="1" class="on">1×</button><button data-v="1.25">1.25</button><button data-v="1.5">1.5</button><button data-v="2">2×</button>
+      </div>
+      <button id="previewBtn" class="chip-toggle on" title="Skip the parts you cut while playing">
+        <svg class="ic"><use href="#i-scissors"/></svg><span>Edited</span>
+      </button>
+    </footer>
+  </main>
+</div>
+
+<!-- ======================= EXPORT ======================= -->
+<div id="exportSheet" class="modal" hidden>
+  <div class="card sheet">
+    <div class="sheet-head"><h3>Export</h3><span class="muted" id="expSummary"></span></div>
+    <div class="formats" id="formats">
+      <button data-f="mp4" class="on"><img class="art " src="icons/video.png" srcset="icons/video@3x.png 3x" alt=""><b>Video</b><small>MP4 · original size</small></button>
+      <button data-f="vertical"><img class="art " src="icons/vertical.png" srcset="icons/vertical@3x.png 3x" alt=""><b>Vertical</b><small>9:16 for Shorts, Reels</small></button>
+      <button data-f="mp3"><img class="art " src="icons/mp3.png" srcset="icons/mp3@3x.png 3x" alt=""><b>MP3</b><small>Audio for podcasts</small></button>
+      <button data-f="wav"><img class="art " src="icons/wav.png" srcset="icons/wav@3x.png 3x" alt=""><b>WAV</b><small>Lossless audio</small></button>
+      <button data-f="srt"><img class="art " src="icons/srt.png" srcset="icons/srt@3x.png 3x" alt=""><b>Subtitles</b><small>SRT, synced to edit</small></button>
+      <button data-f="txt"><img class="art " src="icons/txt.png" srcset="icons/txt@3x.png 3x" alt=""><b>Transcript</b><small>Plain text</small></button>
+    </div>
+    <div class="group" id="expOptions">
+      <label class="cell" id="optCaptions"><span><b>Burn in captions</b><small>Subtitles drawn on the video</small></span><span class="switch"><input id="expCaptions" type="checkbox"><span></span></span></label>
+      <label class="cell" id="optStudio" hidden><span><b>Studio sound</b><small>Clean voice, background noise removed</small></span><span class="switch"><input id="expStudio" type="checkbox" checked><span></span></span></label>
+      <label class="cell" id="optNorm"><span><b>Even out loudness</b><small>−14 LUFS, like YouTube and Spotify</small></span><span class="switch"><input id="expNorm" type="checkbox"><span></span></span></label>
+    </div>
+    <div id="expEngine" class="engine-note"><i></i><span><b></b><small></small></span></div>
+    <div id="expProgress" class="exp-progress" hidden><div class="bar"><span></span></div><small>Rendering on this computer… <b>0%</b></small></div>
+    <div class="sheet-actions">
+      <button class="btn" data-close>Cancel</button>
+      <button id="expGo" class="btn primary">Export</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= SETTINGS (macOS System Settings style) ======================= -->
+<div id="settings" class="modal" hidden>
+  <div class="card prefs">
+    <aside class="prefs-nav">
+      <div class="prefs-me" data-pane="profile">
+        <span class="avatar lg" id="meAvatar"></span>
+        <span><b id="meName">Owner</b><small id="whoami">Superadmin</small></span>
+      </div>
+      <button data-pane="profile"><i class="c-blue"><svg class="ic"><use href="#i-person"/></svg></i>Profile</button>
+      <button data-pane="general"><i class="c-gray"><svg class="ic"><use href="#i-gear"/></svg></i>General</button>
+      <button data-pane="editing"><i class="c-orange"><svg class="ic"><use href="#i-sliders"/></svg></i>Editing</button>
+      <button data-pane="security"><i class="c-green"><svg class="ic"><use href="#i-shield"/></svg></i>Security</button>
+      <button data-pane="people" class="admin-only"><i class="c-indigo"><svg class="ic"><use href="#i-people"/></svg></i>People</button>
+      <button data-pane="storage" class="admin-only"><i class="c-teal"><svg class="ic"><use href="#i-disk"/></svg></i>Storage</button>
+      <button data-pane="claude" class="admin-only"><i class="c-orange"><svg class="ic"><use href="#i-spark"/></svg></i>Claude</button>
+      <button data-pane="privacy"><i class="c-blue"><svg class="ic"><use href="#i-hand"/></svg></i>Privacy</button>
+      <button data-pane="shortcuts"><i class="c-gray"><svg class="ic"><use href="#i-keys"/></svg></i>Shortcuts</button>
+      <button data-pane="about"><i class="c-purple"><svg class="ic"><use href="#i-info"/></svg></i>About</button>
+    </aside>
+
+    <div class="prefs-body">
+      <button class="icon-btn prefs-close" data-close title="Close (Esc)"><svg class="ic"><use href="#i-x"/></svg></button>
+
+      <section class="pane" data-pane="profile">
+        <div class="profile-hero">
+          <span class="avatar xl" id="heroAvatar"></span>
+          <div>
+            <input id="nameInput" class="name-input" maxlength="60" spellcheck="false" aria-label="Your name">
+            <div class="role-line"><span class="badge" id="roleBadge">Superadmin</span><span class="muted" id="roleText">You're at this computer, so you control everything.</span></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="cell"><span>Signed in</span><span class="muted" id="signedWhere">On this computer</span></div>
+          <div class="cell"><span>Two-factor</span><button class="link" data-goto="security" id="tfaState">Off</button></div>
+          <div class="cell"><span>Your projects</span><span class="muted" id="myProjects">0</span></div>
+        </div>
+        <button class="btn danger-ghost" id="signOut" hidden>Sign out on this device</button>
+      </section>
+
+      <section class="pane" data-pane="general">
+        <h3>General</h3>
+        <div class="group">
+          <div class="cell"><span>Appearance</span>
+            <div class="seg2" id="themeSeg"><button data-t="system">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div></div>
+          <label class="cell"><span>Language of new recordings</span><select id="defLang"></select></label>
+          <label class="cell"><span>Accuracy</span><select id="defModel"></select></label>
+        </div>
+        <p class="foot">Bigger models are more accurate and slower. "Balanced" is right for most people; on a graphics card, try "Best".</p>
+        <div class="group">
+          <div class="cell"><span>Install as an app</span><button class="mini-btn" id="installBtn2">Install</button></div>
+          <div class="cell"><span>Welcome animation</span><button class="mini-btn" id="replayIntro">Play again</button></div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="editing">
+        <h3>Editing</h3>
+        <div class="group">
+          <label class="cell"><span><b>Remove filler sounds automatically</b><small>Right after transcription. You can always undo.</small></span>
+            <span class="switch"><input id="prefAutoFill" type="checkbox"><span></span></span></label>
+          <label class="cell"><span><b>Shorten long pauses automatically</b><small>Uses the length below.</small></span>
+            <span class="switch"><input id="prefAutoPause" type="checkbox"><span></span></span></label>
+          <div class="cell"><span><b>Longest pause to keep</b><small>Silences longer than this are trimmed.</small></span>
+            <span class="range-inline"><input id="prefPause" type="range" min="0.3" max="2.5" step="0.1" value="0.8"><code id="prefPauseVal">0.8s</code></span></div>
+          <label class="cell"><span><b>Play the edited version</b><small>Skip cut parts during playback by default.</small></span>
+            <span class="switch"><input id="prefPreview" type="checkbox" checked><span></span></span></label>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="security">
+        <h3>Security</h3>
+        <div class="group">
+          <div class="cell"><span><b>Two-factor authentication</b><small id="tfaHint">Ask for a code from Google Authenticator when signing in from another device.</small></span>
+            <button id="tfaBtn" class="mini-btn tint">Turn on</button></div>
+        </div>
+        <div id="tfaSetup" class="tfa" hidden>
+          <img id="tfaQr" alt="QR code for your authenticator app" width="164" height="164">
+          <div>
+            <ol>
+              <li>Open <b>Google Authenticator</b> (or 1Password, Authy)</li>
+              <li>Tap <b>+</b> and scan this code</li>
+              <li>Type the 6-digit code it shows</li>
+            </ol>
+            <small class="muted">Can't scan? Enter this key: <code id="tfaSecret"></code></small>
+            <form id="tfaForm" class="invite"><input id="tfaCode" inputmode="numeric" maxlength="7" placeholder="123 456" autocomplete="one-time-code" required>
+              <button class="btn primary" type="submit">Verify</button></form>
+          </div>
+        </div>
+        <ul class="facts compact">
+          <li><b>Only this computer by default.</b> Other devices can't connect unless you start Cutscript with <code>--host 0.0.0.0</code>.</li>
+          <li><b>Other websites are blocked</b> from talking to Cutscript, even in this browser.</li>
+          <li><b>Access codes are never stored in the browser</b> — only a signed session that ends when the code is revoked.</li>
+        </ul>
+      </section>
+
+      <section class="pane" data-pane="people">
+        <h3>People <span class="badge">Superadmin</span></h3>
+        <div id="netOff" class="note">Sharing is off — only this computer can use Cutscript. To let people on your network use it, start it with <code>cutscript --host 0.0.0.0</code>, then invite them here.</div>
+        <div id="netOn" hidden>
+          <form id="inviteForm" class="invite">
+            <input id="inviteName" placeholder="Name, e.g. Aziz" maxlength="60" required>
+            <button class="btn primary" type="submit">Create invite</button>
+          </form>
+          <div id="inviteOut" class="note" hidden></div>
+          <ul id="people" class="group list"></ul>
+          <p class="foot">Each person sees only their own projects. Revoking a link signs them out immediately.</p>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="storage">
+        <h3>Storage</h3>
+        <div class="storage-card">
+          <div class="big"><b id="stSize">0 MB</b><span class="muted">used by <span id="stProjects">0</span> projects</span></div>
+          <div class="meter"><span id="stBar"></span></div>
+        </div>
+        <div class="group">
+          <div class="cell"><span>Data folder</span><code class="muted small dataDir"></code></div>
+        </div>
+        <p class="foot">Removing a project deletes its copy and exports. Files opened in place are never touched.</p>
+      </section>
+
+      <section class="pane" data-pane="claude">
+        <h3>Claude <span class="badge">MCP</span></h3>
+        <p class="lead">Let Claude edit for you: <i>“Cut the filler words and the part about pricing, clean up the sound, then export it for Reels.”</i></p>
+        <div class="seg2 grow" id="mcpApp"><button data-app="desktop" class="on">Claude Desktop</button><button data-app="code">Claude Code</button><button data-app="other">Other apps</button></div>
+        <ol class="steps" id="mcpSteps"></ol>
+        <div class="code-block"><pre id="mcpConfig"></pre><button id="mcpCopy" class="mini-btn tint"><svg class="ic"><use href="#i-copy"/></svg>Copy</button></div>
+        <ul class="facts compact">
+          <li><b>Claude sees text, never your files.</b> It gets the transcript and numbers like lengths. Videos and audio stay on this computer.</li>
+          <li><b>What it reads goes to Claude.</b> Transcript text that Claude reads becomes part of your conversation with Claude, which runs in the cloud. Don't connect it for recordings that must stay fully offline.</li>
+          <li><b>You stay in control.</b> If the project is open here, you see each edit live and can press Undo. Cuts never delete anything from the original.</li>
+          <li><b>Works with any MCP app.</b> MCP is an open standard: any Claude app that supports MCP servers (and other assistants) can connect the same way.</li>
+        </ul>
+      </section>
+
+      <section class="pane" data-pane="privacy">
+        <h3>Privacy, in plain words</h3>
+        <ul class="facts">
+          <li><b>Your files stay here.</b> Videos, audio, transcripts and exports are stored only on this computer, in <code class="dataDir">~/.cutscript</code>.</li>
+          <li><b>Transcription is local.</b> Speech-to-text runs on this computer's processor or graphics card. No audio is sent to any company or AI service.</li>
+          <li><b>One download, then offline.</b> The first time you transcribe, the open-source speech model is downloaded once from Hugging Face. After that Cutscript makes no network requests.</li>
+          <li><b>Claude only if you connect it.</b> Nothing goes to Claude unless you add Cutscript to a Claude app (Settings → Claude). Then only text Claude asks for (like the transcript) is shared, never the media.</li>
+          <li><b>No tracking.</b> No analytics, no telemetry, no account, no ads.</li>
+          <li><b>Only you can reach it.</b> The server listens on 127.0.0.1 and blocks other websites from using it.</li>
+          <li><b>Sharing is opt-in.</b> Other people need a personal invite link from you, can turn on two-factor, and see only their own projects.</li>
+          <li><b>Delete means gone.</b> Removing a project deletes its copy and exports.</li>
+        </ul>
+      </section>
+
+      <section class="pane" data-pane="shortcuts">
+        <h3>Keyboard shortcuts</h3>
+        <dl class="keys">
+          <dt><kbd>Space</kbd></dt><dd>Play / pause</dd>
+          <dt><kbd>Delete</kbd></dt><dd>Cut selected words (again to restore)</dd>
+          <dt>Double-click</dt><dd>Fix a misheard word</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>F</kbd></dt><dd>Find words</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo · add <kbd>Shift</kbd> to redo</dd>
+          <dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>Back / forward 5 seconds</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>E</kbd></dt><dd>Export</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>,</kbd></dt><dd>Settings</dd>
+        </dl>
+      </section>
+
+      <section class="pane" data-pane="about">
+        <div class="about">
+          <img src="icon.svg" width="76" height="76" alt="">
+          <h3>Cutscript</h3>
+          <span class="muted" id="aboutVersion">Version 0.1.0</span>
+          <p>Edit video by editing text. Free and open source under the MIT license. Runs entirely on your own computer.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="intro" class="intro" hidden aria-label="Welcome to Cutscript">
+  <div class="intro-bg"><i></i><i></i><i></i></div>
+  <button class="intro-skip" data-intro-end>Skip</button>
+  <div class="intro-stage">
+    <div class="intro-line"><span class="iw cut">um,</span><span class="iw cut">so…</span><span class="iw hello"><b>hello</b></span></div>
+    <div class="intro-wave"></div>
+  </div>
+  <div class="intro-final">
+    <img src="icon.svg" alt="" width="84" height="84">
+    <h2>Cutscript</h2>
+    <p>Edit video by editing text.</p>
+    <button class="btn primary" data-intro-end>Get started</button>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

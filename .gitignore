@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# Secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Local design work (screenshots for the README live in docs/screenshots)
+design/
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+*.part

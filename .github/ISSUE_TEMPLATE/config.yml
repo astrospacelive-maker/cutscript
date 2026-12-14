@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/astrospacelive-maker/cutscript/discussions
+    about: Ask how to do something or share what you made
+  - name: Report a security problem
+    url: https://github.com/astrospacelive-maker/cutscript/security/advisories/new
+    about: Please report vulnerabilities privately

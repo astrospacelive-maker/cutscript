@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cutscript"
+version = "0.1.0"
+description = "Edit video by editing text. Remove filler words and pauses, clean up the sound, export losslessly. Runs on your computer, free and open source."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["video-editor", "transcription", "whisper", "text-based-editing", "subtitles", "local-first", "noise-reduction", "mcp", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Video :: Non-Linear Editor",
+  "Environment :: Web Environment",
+]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "python-multipart>=0.0.9",
+  "faster-whisper>=1.0",
+  "imageio-ffmpeg>=0.5",
+  "segno>=1.5",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[project.urls]
+Homepage = "https://github.com/astrospacelive-maker/cutscript"
+Issues = "https://github.com/astrospacelive-maker/cutscript/issues"
+Privacy = "https://github.com/astrospacelive-maker/cutscript/blob/main/PRIVACY.md"
+
+[project.scripts]
+cutscript = "cutscript.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cutscript"]
+
+[tool.hatch.build.targets.sdist]
+include = ["cutscript", "tests", "docs", "README.md", "PRIVACY.md", "SECURITY.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
